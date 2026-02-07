@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>和弦键位字典 - 完整版</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 13px;
+            color: #8892b0;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            color: #8892b0;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .tab-btn:hover {
+            background: rgba(102, 126, 234, 0.2);
+            color: #fff;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: transparent;
+            color: #fff;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Current Chord Display */
+        .current-chord {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .chord-name-display {
+            font-size: 42px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+            min-height: 50px;
+        }
+        
+        .chord-notes-display {
+            font-size: 16px;
+            color: #667eea;
+            min-height: 22px;
+        }
+        
+        .chord-type-display {
+            font-size: 13px;
+            color: #8892b0;
+            margin-top: 5px;
+        }
+        
+        /* Hand indicators */
+        .hand-guide {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 12px 0;
+        }
+        
+        .hand-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+        
+        .left-hand-indicator {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid rgba(231, 76, 60, 0.5);
+            color: #e74c3c;
+        }
+        
+        .right-hand-indicator {
+            background: rgba(52, 152, 219, 0.2);
+            border: 1px solid rgba(52, 152, 219, 0.5);
+            color: #3498db;
+        }
+        
+        .hand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        
+        .hand-dot.left { background: #e74c3c; }
+        .hand-dot.right { background: #3498db; }
+        
+        /* Piano Keyboard */
+        .keyboard-container {
+            background: linear-gradient(180deg, #2a2a4a 0%, #1a1a2e 100%);
+            border-radius: 16px;
+            padding: 20px 15px 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            overflow-x: auto;
+        }
+        
+        .keyboard {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            height: 160px;
+            user-select: none;
+            min-width: 600px;
+        }
+        
+        .white-key {
+            width: 42px;
+            height: 160px;
+            background: linear-gradient(180deg, #f8f8f8 0%, #e8e8e8 100%);
+            border: 1px solid #ccc;
+            border-radius: 0 0 5px 5px;
+            margin: 0 1px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 6px;
+        }
+        
+        .white-key:hover {
+            background: linear-gradient(180deg, #fff 0%, #f0f0f0 100%);
+        }
+        
+        .white-key.active-left {
+            background: linear-gradient(180deg, #f8d7da 0%, #e74c3c 100%);
+            transform: translateY(3px);
+            box-shadow: 0 2px 15px rgba(231, 76, 60, 0.5);
+        }
+        
+        .white-key.active-right {
+            background: linear-gradient(180deg, #d4edfc 0%, #3498db 100%);
+            transform: translateY(3px);
+            box-shadow: 0 2px 15px rgba(52, 152, 219, 0.5);
+        }
+        
+        .white-key .note-label {
+            font-size: 10px;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .white-key.active-left .note-label,
+        .white-key.active-right .note-label {
+            color: #fff;
+        }
+        
+        .white-key .finger {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .white-key.active-left .finger,
+        .white-key.active-right .finger {
+            display: flex;
+        }
+        
+        .black-key {
+            width: 28px;
+            height: 100px;
+            background: linear-gradient(180deg, #333 0%, #111 100%);
+            border-radius: 0 0 4px 4px;
+            position: absolute;
+            top: 0;
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.1s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 5px;
+        }
+        
+        .black-key:hover {
+            background: linear-gradient(180deg, #444 0%, #222 100%);
+        }
+        
+        .black-key.active-left {
+            background: linear-gradient(180deg, #c0392b 0%, #e74c3c 100%);
+            height: 95px;
+            box-shadow: 0 2px 15px rgba(231, 76, 60, 0.5);
+        }
+        
+        .black-key.active-right {
+            background: linear-gradient(180deg, #2980b9 0%, #3498db 100%);
+            height: 95px;
+            box-shadow: 0 2px 15px rgba(52, 152, 219, 0.5);
+        }
+        
+        .black-key .note-label {
+            font-size: 8px;
+            color: #888;
+        }
+        
+        .black-key.active-left .note-label,
+        .black-key.active-right .note-label {
+            color: #fff;
+        }
+        
+        .black-key .finger {
+            position: absolute;
+            top: 38%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .black-key.active-left .finger,
+        .black-key.active-right .finger {
+            display: flex;
+        }
+        
+        .finger.left-hand { background: #c0392b; }
+        .finger.right-hand { background: #2980b9; }
+        
+        /* Control buttons */
+        .control-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            padding: 10px 24px;
+            font-size: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 20px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .control-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .control-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .control-btn.secondary {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .control-btn.secondary:hover {
+            background: rgba(255,255,255,0.15);
+            box-shadow: none;
+        }
+        
+        .control-btn.favorite {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .control-btn.favorite.active {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+        
+        /* Chord Selector */
+        .chord-selector {
+            margin-bottom: 20px;
+        }
+        
+        .chord-category {
+            margin-bottom: 15px;
+        }
+        
+        .category-title {
+            font-size: 13px;
+            color: #667eea;
+            margin-bottom: 8px;
+            padding-left: 5px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .chord-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
+        .chord-btn {
+            padding: 8px 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #ccc;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .chord-btn:hover {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+            color: #fff;
+        }
+        
+        .chord-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: transparent;
+            color: #fff;
+        }
+        
+        .chord-btn.favorited::after {
+            content: '★';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 12px;
+            color: #f39c12;
+        }
+        
+        /* Progression Section */
+        .progression-section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .progression-title {
+            font-size: 14px;
+            color: #667eea;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        
+        .progression-display {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .progression-chord {
+            padding: 12px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: #ccc;
+            font-size: 16px;
+            min-width: 70px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .progression-chord:hover {
+            border-color: #667eea;
+            color: #fff;
+        }
+        
+        .progression-chord.playing {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: transparent;
+            color: #fff;
+            transform: scale(1.1);
+        }
+        
+        .progression-chord.selected {
+            border-color: #667eea;
+            color: #fff;
+        }
+        
+        .progression-input {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .progression-input select {
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        
+        .progression-input select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+        
+        .preset-progressions {
+            margin-top: 15px;
+        }
+        
+        .preset-title {
+            font-size: 12px;
+            color: #8892b0;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        
+        .preset-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+        }
+        
+        .preset-btn {
+            padding: 6px 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            color: #8892b0;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .preset-btn:hover {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+            color: #fff;
+        }
+        
+        /* Quiz Section */
+        .quiz-section {
+            text-align: center;
+        }
+        
+        .quiz-prompt {
+            font-size: 18px;
+            color: #8892b0;
+            margin-bottom: 20px;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .quiz-option {
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: #ccc;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: #667eea;
+            color: #fff;
+        }
+        
+        .quiz-option.correct {
+            background: rgba(46, 204, 113, 0.3);
+            border-color: #2ecc71;
+            color: #2ecc71;
+        }
+        
+        .quiz-option.wrong {
+            background: rgba(231, 76, 60, 0.3);
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+        
+        .quiz-score {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #8892b0;
+        }
+        
+        .quiz-score span {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        /* Favorites Section */
+        .favorites-section {
+            text-align: center;
+        }
+        
+        .favorites-empty {
+            color: #8892b0;
+            font-size: 14px;
+            padding: 40px 20px;
+        }
+        
+        .favorites-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .favorite-item {
+            padding: 12px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .favorite-item:hover {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+        
+        .favorite-item .remove-btn {
+            color: #e74c3c;
+            font-size: 14px;
+            cursor: pointer;
+            opacity: 0.6;
+        }
+        
+        .favorite-item .remove-btn:hover {
+            opacity: 1;
+        }
+        
+        /* Sound toggle */
+        .sound-toggle {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            padding: 6px 12px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 100;
+        }
+        
+        .sound-toggle:hover {
+            background: rgba(255,255,255,0.15);
+        }
+        
+        /* BPM Control */
+        .bpm-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .bpm-control label {
+            font-size: 12px;
+            color: #8892b0;
+        }
+        
+        .bpm-control input[type="range"] {
+            width: 100px;
+            cursor: pointer;
+        }
+        
+        .bpm-value {
+            font-size: 12px;
+            color: #667eea;
+            min-width: 60px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .keyboard {
+                transform: scale(0.85);
+                transform-origin: center top;
+                height: 140px;
+            }
+            
+            .chord-name-display {
+                font-size: 32px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+            
+            .hand-guide {
+                gap: 15px;
+            }
+            
+            .hand-indicator {
+                padding: 5px 10px;
+                font-size: 11px;
+            }
+            
+            .tabs {
+                gap: 6px;
+            }
+            
+            .tab-btn {
+                padding: 8px 14px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="sound-toggle" id="soundToggle">
+        <span class="sound-icon">🔊</span>
+        <span id="soundStatus">声音开</span>
+    </button>
+    
+    <div class="container">
+        <header>
+            <h1>和弦键位字典</h1>
+            <p class="subtitle">City Pop / Jazz / LOFI · 完整版</p>
+        </header>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="learn">📖 学习</button>
+            <button class="tab-btn" data-tab="progression">🎵 进行</button>
+            <button class="tab-btn" data-tab="quiz">🎯 测验</button>
+            <button class="tab-btn" data-tab="favorites">⭐ 收藏</button>
+        </div>
+        
+        <!-- Learn Tab -->
+        <div class="tab-content active" id="tab-learn">
+            <div class="current-chord">
+                <div class="chord-name-display" id="chordName">Cmaj7</div>
+                <div class="chord-notes-display" id="chordNotes"></div>
+                <div class="chord-type-display" id="chordType"></div>
+            </div>
+            
+            <div class="hand-guide">
+                <div class="hand-indicator left-hand-indicator">
+                    <span class="hand-dot left"></span>
+                    <span>左手·根音</span>
+                </div>
+                <div class="hand-indicator right-hand-indicator">
+                    <span class="hand-dot right"></span>
+                    <span>右手·3-5-7音</span>
+                </div>
+            </div>
+            
+            <div class="keyboard-container">
+                <div class="keyboard" id="keyboard"></div>
+                <div class="control-buttons">
+                    <button class="control-btn" id="playBtn">▶ 播放</button>
+                    <button class="control-btn favorite" id="favoriteBtn">☆ 收藏</button>
+                </div>
+            </div>
+            
+            <div class="chord-selector">
+                <div class="chord-category">
+                    <div class="category-title">大七和弦 maj7</div>
+                    <div class="chord-buttons" id="maj7Chords"></div>
+                </div>
+                
+                <div class="chord-category">
+                    <div class="category-title">小七和弦 m7</div>
+                    <div class="chord-buttons" id="m7Chords"></div>
+                </div>
+                
+                <div class="chord-category">
+                    <div class="category-title">属七和弦 7</div>
+                    <div class="chord-buttons" id="dom7Chords"></div>
+                </div>
+                
+                <div class="chord-category">
+                    <div class="category-title">半减七和弦 m7♭5</div>
+                    <div class="chord-buttons" id="m7b5Chords"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progression Tab -->
+        <div class="tab-content" id="tab-progression">
+            <div class="current-chord">
+                <div class="chord-name-display" id="progressionChordName">-</div>
+                <div class="chord-notes-display" id="progressionChordNotes"></div>
+            </div>
+            
+            <div class="hand-guide">
+                <div class="hand-indicator left-hand-indicator">
+                    <span class="hand-dot left"></span>
+                    <span>左手</span>
+                </div>
+                <div class="hand-indicator right-hand-indicator">
+                    <span class="hand-dot right"></span>
+                    <span>右手</span>
+                </div>
+            </div>
+            
+            <div class="keyboard-container">
+                <div class="keyboard" id="progressionKeyboard"></div>
+            </div>
+            
+            <div class="progression-section">
+                <div class="progression-title">当前进行</div>
+                <div class="progression-display" id="progressionDisplay">
+                    <div class="progression-chord" data-index="0">-</div>
+                    <div class="progression-chord" data-index="1">-</div>
+                    <div class="progression-chord" data-index="2">-</div>
+                    <div class="progression-chord" data-index="3">-</div>
+                </div>
+                
+                <div class="control-buttons">
+                    <button class="control-btn" id="playProgressionBtn">▶ 播放进行</button>
+                    <button class="control-btn secondary" id="stopProgressionBtn">⏹ 停止</button>
+                </div>
+                
+                <div class="bpm-control">
+                    <label>速度:</label>
+                    <input type="range" id="bpmSlider" min="40" max="120" value="70">
+                    <span class="bpm-value" id="bpmValue">70 BPM</span>
+                </div>
+                
+                <div class="preset-progressions">
+                    <div class="preset-title">预设进行 (点击加载)</div>
+                    <div class="preset-buttons" id="presetButtons"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quiz Tab -->
+        <div class="tab-content" id="tab-quiz">
+            <div class="quiz-section">
+                <div class="quiz-prompt" id="quizPrompt">点击开始测验</div>
+                
+                <div class="keyboard-container">
+                    <div class="keyboard" id="quizKeyboard"></div>
+                </div>
+                
+                <div class="control-buttons">
+                    <button class="control-btn" id="playQuizChordBtn">🔊 再听一次</button>
+                    <button class="control-btn secondary" id="newQuizBtn">下一题</button>
+                </div>
+                
+                <div class="quiz-options" id="quizOptions"></div>
+                
+                <div class="quiz-score">
+                    得分: <span id="quizCorrect">0</span> / <span id="quizTotal">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Favorites Tab -->
+        <div class="tab-content" id="tab-favorites">
+            <div class="favorites-section">
+                <div class="current-chord">
+                    <div class="chord-name-display" id="favoritesChordName">我的收藏</div>
+                </div>
+                
+                <div class="keyboard-container">
+                    <div class="keyboard" id="favoritesKeyboard"></div>
+                    <div class="control-buttons">
+                        <button class="control-btn" id="playFavoriteBtn">▶ 播放</button>
+                    </div>
+                </div>
+                
+                <div class="favorites-grid" id="favoritesGrid">
+                    <div class="favorites-empty">还没有收藏的和弦<br>在「学习」页面点击 ☆ 收藏</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== Audio ====================
+        let audioCtx = null;
+        let soundEnabled = true;
+        
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+        
+        function playNote(frequency, duration = 1.5, delay = 0) {
+            if (!soundEnabled || !audioCtx) return;
+            
+            const now = audioCtx.currentTime + delay;
+            
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            const filterNode = audioCtx.createBiquadFilter();
+            
+            osc1.type = 'triangle';
+            osc1.frequency.setValueAtTime(frequency, now);
+            
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(frequency * 2, now);
+            
+            filterNode.type = 'lowpass';
+            filterNode.frequency.setValueAtTime(2000, now);
+            filterNode.Q.setValueAtTime(1, now);
+            
+            gainNode.gain.setValueAtTime(0, now);
+            gainNode.gain.linearRampToValueAtTime(0.25, now + 0.01);
+            gainNode.gain.exponentialRampToValueAtTime(0.08, now + 0.3);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, now + duration);
+            
+            osc1.connect(filterNode);
+            osc2.connect(filterNode);
+            filterNode.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration);
+            osc2.stop(now + duration);
+        }
+        
+        function getFrequency(note, octave) {
+            const noteIndex = notes.indexOf(note);
+            const a4Index = notes.indexOf('A');
+            const semitonesFromA4 = (octave - 4) * 12 + (noteIndex - a4Index);
+            return 440 * Math.pow(2, semitonesFromA4 / 12);
+        }
+        
+        // ==================== Data ====================
+        const notes = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+        const whiteNotes = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+        
+        const chordTypes = {
+            'maj7': { intervals: [0, 4, 7, 11], name: '大七和弦', desc: '明亮、温暖' },
+            'm7': { intervals: [0, 3, 7, 10], name: '小七和弦', desc: '柔和、忧郁' },
+            '7': { intervals: [0, 4, 7, 10], name: '属七和弦', desc: '紧张、想解决' },
+            'm7b5': { intervals: [0, 3, 6, 10], name: '半减七和弦', desc: '不稳定、紧张' }
+        };
+        
+        const chords = {
+            'maj7': ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'],
+            'm7': ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B', 'Ab'],
+            '7': ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'],
+            'm7b5': ['B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#']
+        };
+        
+        const presetProgressions = [
+            { name: 'I-vi-ii-V (经典)', chords: ['Cmaj7', 'Am7', 'Dm7', 'G7'] },
+            { name: '下行 (City Pop)', chords: ['Fmaj7', 'Em7', 'Dm7', 'Cmaj7'] },
+            { name: 'ii-V-I-I', chords: ['Dm7', 'G7', 'Cmaj7', 'Cmaj7'] },
+            { name: '夜晚感', chords: ['Fm7', 'Bb7', 'Ebmaj7', 'Abmaj7'] },
+            { name: '副歌感', chords: ['Cmaj7', 'Bm7b5', 'Em7', 'Am7'] },
+            { name: '悬浮 LOFI', chords: ['Cmaj7', 'Am7', 'Em7', 'Dm7'] },
+        ];
+        
+        // State
+        let currentChord = { root: 'C', type: 'maj7' };
+        let currentChordNotes = [];
+        let favorites = JSON.parse(localStorage.getItem('chordFavorites') || '[]');
+        let progressionChords = ['Cmaj7', 'Am7', 'Dm7', 'G7'];
+        let isPlayingProgression = false;
+        let progressionTimeout = null;
+        let bpm = 70;
+        let quizChord = null;
+        let quizScore = { correct: 0, total: 0 };
+        
+        // ==================== Keyboard Building ====================
+        function buildKeyboard(containerId) {
+            const keyboard = document.getElementById(containerId);
+            keyboard.innerHTML = '';
+            
+            const octaves = [3, 4];
+            
+            octaves.forEach((octave, octaveIndex) => {
+                for (let i = 0; i < 7; i++) {
+                    const note = whiteNotes[i];
+                    const noteWithOctave = note + octave;
+                    
+                    const key = document.createElement('div');
+                    key.className = 'white-key';
+                    key.dataset.note = noteWithOctave;
+                    key.dataset.noteName = note;
+                    key.dataset.octave = octave;
+                    key.innerHTML = `
+                        <div class="finger"></div>
+                        <span class="note-label">${note}${octave}</span>
+                    `;
+                    key.onclick = () => {
+                        initAudio();
+                        playNote(getFrequency(note, octave), 1);
+                    };
+                    keyboard.appendChild(key);
+                }
+            });
+            
+            const blackKeyPositions = [
+                { note: 'C#', offset: 29 },
+                { note: 'D#', offset: 73 },
+                { note: 'F#', offset: 161 },
+                { note: 'G#', offset: 205 },
+                { note: 'A#', offset: 249 }
+            ];
+            
+            octaves.forEach((octave, octaveIndex) => {
+                blackKeyPositions.forEach(pos => {
+                    const key = document.createElement('div');
+                    key.className = 'black-key';
+                    key.dataset.note = pos.note + octave;
+                    key.dataset.noteName = pos.note;
+                    key.dataset.octave = octave;
+                    key.style.left = (pos.offset + octaveIndex * 308) + 'px';
+                    key.innerHTML = `
+                        <div class="finger"></div>
+                        <span class="note-label">${pos.note}</span>
+                    `;
+                    key.onclick = () => {
+                        initAudio();
+                        playNote(getFrequency(pos.note, octave), 1);
+                    };
+                    keyboard.appendChild(key);
+                });
+            });
+        }
+        
+        // ==================== Chord Functions ====================
+        function formatChordName(root, type) {
+            const displayRoot = root.replace('b', '♭');
+            const displayType = type === 'm7b5' ? 'm7♭5' : type;
+            return displayRoot + displayType;
+        }
+        
+        function parseChordName(name) {
+            const normalized = name.replace('♭', 'b');
+            let root, type;
+            
+            if (normalized.includes('m7b5')) {
+                root = normalized.replace('m7b5', '');
+                type = 'm7b5';
+            } else if (normalized.includes('maj7')) {
+                root = normalized.replace('maj7', '');
+                type = 'maj7';
+            } else if (normalized.includes('m7')) {
+                root = normalized.replace('m7', '');
+                type = 'm7';
+            } else if (normalized.includes('7')) {
+                root = normalized.replace('7', '');
+                type = '7';
+            }
+            
+            return { root, type };
+        }
+        
+        function getNoteIndex(noteName) {
+            const normalized = noteName.replace('♭', 'b');
+            const enharmonics = {
+                'Db': 'C#', 'Eb': 'D#', 'Gb': 'F#', 'Ab': 'G#', 'Bb': 'A#',
+                'Cb': 'B', 'Fb': 'E'
+            };
+            return notes.indexOf(enharmonics[normalized] || normalized);
+        }
+        
+        function getChordNotes(root, type) {
+            const chordDef = chordTypes[type];
+            const rootIndex = getNoteIndex(root);
+            
+            return chordDef.intervals.map(interval => {
+                const noteIndex = (rootIndex + interval) % 12;
+                return notes[noteIndex];
+            });
+        }
+        
+        function showChordOnKeyboard(root, type, keyboardId, displayIds = {}) {
+            const keyboard = document.getElementById(keyboardId);
+            
+            // Clear
+            keyboard.querySelectorAll('.white-key, .black-key').forEach(key => {
+                key.classList.remove('active-left', 'active-right');
+                const finger = key.querySelector('.finger');
+                finger.className = 'finger';
+                finger.innerHTML = '';
+            });
+            
+            const chordNoteNames = getChordNotes(root, type);
+            
+            currentChordNotes = [
+                { note: chordNoteNames[0], octave: 3, hand: 'left', finger: 5 },
+                { note: chordNoteNames[1], octave: 4, hand: 'right', finger: 1 },
+                { note: chordNoteNames[2], octave: 4, hand: 'right', finger: 2 },
+                { note: chordNoteNames[3], octave: 4, hand: 'right', finger: 5 }
+            ];
+            
+            // Update displays
+            if (displayIds.name) {
+                document.getElementById(displayIds.name).textContent = formatChordName(root, type);
+            }
+            if (displayIds.notes) {
+                document.getElementById(displayIds.notes).textContent = chordNoteNames.join(' - ');
+            }
+            if (displayIds.type) {
+                const chordDef = chordTypes[type];
+                document.getElementById(displayIds.type).textContent = chordDef.name + ' · ' + chordDef.desc;
+            }
+            
+            // Highlight keys
+            currentChordNotes.forEach(({ note, octave, hand, finger }) => {
+                const key = keyboard.querySelector(`[data-note="${note}${octave}"]`);
+                if (key) {
+                    key.classList.add(hand === 'left' ? 'active-left' : 'active-right');
+                    const fingerEl = key.querySelector('.finger');
+                    fingerEl.className = `finger ${hand}-hand`;
+                    fingerEl.innerHTML = finger;
+                }
+            });
+            
+            return currentChordNotes;
+        }
+        
+        function playCurrentChord() {
+            if (currentChordNotes.length === 0) return;
+            initAudio();
+            
+            currentChordNotes.forEach((noteData, index) => {
+                const freq = getFrequency(noteData.note, noteData.octave);
+                playNote(freq, 2, index * 0.03);
+            });
+        }
+        
+        // ==================== Learn Tab ====================
+        function showChord(root, type) {
+            currentChord = { root, type };
+            
+            showChordOnKeyboard(root, type, 'keyboard', {
+                name: 'chordName',
+                notes: 'chordNotes',
+                type: 'chordType'
+            });
+            
+            // Update button states
+            document.querySelectorAll('#tab-learn .chord-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent === formatChordName(root, type));
+            });
+            
+            // Update favorite button
+            updateFavoriteButton();
+        }
+        
+        function updateFavoriteButton() {
+            const btn = document.getElementById('favoriteBtn');
+            const chordName = formatChordName(currentChord.root, currentChord.type);
+            const isFavorited = favorites.includes(chordName);
+            btn.textContent = isFavorited ? '★ 已收藏' : '☆ 收藏';
+            btn.classList.toggle('active', isFavorited);
+        }
+        
+        function toggleFavorite() {
+            const chordName = formatChordName(currentChord.root, currentChord.type);
+            const index = favorites.indexOf(chordName);
+            
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(chordName);
+            }
+            
+            localStorage.setItem('chordFavorites', JSON.stringify(favorites));
+            updateFavoriteButton();
+            updateChordButtons();
+            updateFavoritesGrid();
+        }
+        
+        function buildChordButtons() {
+            Object.keys(chords).forEach(type => {
+                const container = document.getElementById(type === '7' ? 'dom7Chords' : type + 'Chords');
+                container.innerHTML = '';
+                
+                chords[type].forEach(root => {
+                    const btn = document.createElement('button');
+                    btn.className = 'chord-btn';
+                    btn.textContent = formatChordName(root, type);
+                    if (favorites.includes(btn.textContent)) {
+                        btn.classList.add('favorited');
+                    }
+                    btn.onclick = () => {
+                        initAudio();
+                        showChord(root, type);
+                    };
+                    container.appendChild(btn);
+                });
+            });
+        }
+        
+        function updateChordButtons() {
+            document.querySelectorAll('#tab-learn .chord-btn').forEach(btn => {
+                btn.classList.toggle('favorited', favorites.includes(btn.textContent));
+            });
+        }
+        
+        // ==================== Progression Tab ====================
+        function updateProgressionDisplay() {
+            const display = document.getElementById('progressionDisplay');
+            const chordElements = display.querySelectorAll('.progression-chord');
+            
+            progressionChords.forEach((chord, i) => {
+                if (chordElements[i]) {
+                    chordElements[i].textContent = chord.replace('b', '♭');
+                    chordElements[i].onclick = () => {
+                        const { root, type } = parseChordName(chord);
+                        showChordOnKeyboard(root, type, 'progressionKeyboard', {
+                            name: 'progressionChordName',
+                            notes: 'progressionChordNotes'
+                        });
+                        playCurrentChord();
+                        
+                        chordElements.forEach(el => el.classList.remove('selected'));
+                        chordElements[i].classList.add('selected');
+                    };
+                }
+            });
+        }
+        
+        function buildPresetButtons() {
+            const container = document.getElementById('presetButtons');
+            container.innerHTML = '';
+            
+            presetProgressions.forEach(preset => {
+                const btn = document.createElement('button');
+                btn.className = 'preset-btn';
+                btn.textContent = preset.name;
+                btn.onclick = () => {
+                    progressionChords = [...preset.chords];
+                    updateProgressionDisplay();
+                };
+                container.appendChild(btn);
+            });
+        }
+        
+        function playProgression() {
+            if (isPlayingProgression) return;
+            
+            initAudio();
+            isPlayingProgression = true;
+            
+            const chordElements = document.querySelectorAll('#progressionDisplay .progression-chord');
+            const beatDuration = 60000 / bpm * 2; // 2 beats per chord
+            
+            let index = 0;
+            
+            function playNext() {
+                if (!isPlayingProgression || index >= progressionChords.length) {
+                    stopProgression();
+                    return;
+                }
+                
+                chordElements.forEach(el => el.classList.remove('playing'));
+                chordElements[index].classList.add('playing');
+                
+                const { root, type } = parseChordName(progressionChords[index]);
+                const chordNotes = showChordOnKeyboard(root, type, 'progressionKeyboard', {
+                    name: 'progressionChordName',
+                    notes: 'progressionChordNotes'
+                });
+                
+                chordNotes.forEach((noteData, i) => {
+                    const freq = getFrequency(noteData.note, noteData.octave);
+                    playNote(freq, beatDuration / 1000 * 0.9, i * 0.02);
+                });
+                
+                index++;
+                progressionTimeout = setTimeout(playNext, beatDuration);
+            }
+            
+            playNext();
+        }
+        
+        function stopProgression() {
+            isPlayingProgression = false;
+            if (progressionTimeout) {
+                clearTimeout(progressionTimeout);
+                progressionTimeout = null;
+            }
+            document.querySelectorAll('#progressionDisplay .progression-chord').forEach(el => {
+                el.classList.remove('playing');
+            });
+        }
+        
+        // ==================== Quiz Tab ====================
+        function generateQuizOptions(correctChord) {
+            const allChords = [];
+            Object.keys(chords).forEach(type => {
+                chords[type].forEach(root => {
+                    allChords.push(formatChordName(root, type));
+                });
+            });
+            
+            const options = [correctChord];
+            while (options.length < 4) {
+                const random = allChords[Math.floor(Math.random() * allChords.length)];
+                if (!options.includes(random)) {
+                    options.push(random);
+                }
+            }
+            
+            // Shuffle
+            return options.sort(() => Math.random() - 0.5);
+        }
+        
+        function newQuiz() {
+            // Pick random chord
+            const types = Object.keys(chords);
+            const randomType = types[Math.floor(Math.random() * types.length)];
+            const roots = chords[randomType];
+            const randomRoot = roots[Math.floor(Math.random() * roots.length)];
+            
+            quizChord = { root: randomRoot, type: randomType };
+            const chordName = formatChordName(randomRoot, randomType);
+            
+            // Show on keyboard
+            showChordOnKeyboard(randomRoot, randomType, 'quizKeyboard', {});
+            
+            // Update prompt
+            document.getElementById('quizPrompt').textContent = '这是什么和弦？';
+            
+            // Generate options
+            const options = generateQuizOptions(chordName);
+            const container = document.getElementById('quizOptions');
+            container.innerHTML = '';
+            
+            options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(btn, option, chordName);
+                container.appendChild(btn);
+            });
+            
+            // Play chord
+            initAudio();
+            setTimeout(playCurrentChord, 300);
+        }
+        
+        function checkAnswer(btn, selected, correct) {
+            quizScore.total++;
+            
+            if (selected === correct) {
+                quizScore.correct++;
+                btn.classList.add('correct');
+                document.getElementById('quizPrompt').textContent = '✓ 正确！';
+            } else {
+                btn.classList.add('wrong');
+                document.getElementById('quizPrompt').textContent = `✗ 答案是 ${correct}`;
+                // Highlight correct
+                document.querySelectorAll('.quiz-option').forEach(b => {
+                    if (b.textContent === correct) b.classList.add('correct');
+                });
+            }
+            
+            // Disable all options
+            document.querySelectorAll('.quiz-option').forEach(b => {
+                b.style.pointerEvents = 'none';
+            });
+            
+            document.getElementById('quizCorrect').textContent = quizScore.correct;
+            document.getElementById('quizTotal').textContent = quizScore.total;
+        }
+        
+        // ==================== Favorites Tab ====================
+        function updateFavoritesGrid() {
+            const grid = document.getElementById('favoritesGrid');
+            
+            if (favorites.length === 0) {
+                grid.innerHTML = '<div class="favorites-empty">还没有收藏的和弦<br>在「学习」页面点击 ☆ 收藏</div>';
+                return;
+            }
+            
+            grid.innerHTML = '';
+            favorites.forEach(chordName => {
+                const item = document.createElement('div');
+                item.className = 'favorite-item';
+                item.innerHTML = `
+                    <span>${chordName}</span>
+                    <span class="remove-btn">✕</span>
+                `;
+                
+                item.querySelector('span:first-child').onclick = () => {
+                    const { root, type } = parseChordName(chordName);
+                    showChordOnKeyboard(root, type, 'favoritesKeyboard', {
+                        name: 'favoritesChordName'
+                    });
+                    document.getElementById('favoritesChordName').textContent = chordName;
+                    initAudio();
+                    playCurrentChord();
+                };
+                
+                item.querySelector('.remove-btn').onclick = (e) => {
+                    e.stopPropagation();
+                    const index = favorites.indexOf(chordName);
+                    if (index > -1) {
+                        favorites.splice(index, 1);
+                        localStorage.setItem('chordFavorites', JSON.stringify(favorites));
+                        updateFavoritesGrid();
+                        updateChordButtons();
+                        updateFavoriteButton();
+                    }
+                };
+                
+                grid.appendChild(item);
+            });
+        }
+        
+        // ==================== Tab Navigation ====================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.toggle('active', content.id === `tab-${tabName}`);
+            });
+            
+            // Stop progression when leaving that tab
+            if (tabName !== 'progression') {
+                stopProgression();
+            }
+        }
+        
+        // ==================== Event Listeners ====================
+        document.getElementById('soundToggle').onclick = () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundStatus').textContent = soundEnabled ? '声音开' : '声音关';
+            document.querySelector('.sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        };
+        
+        document.getElementById('playBtn').onclick = playCurrentChord;
+        document.getElementById('favoriteBtn').onclick = toggleFavorite;
+        
+        document.getElementById('playProgressionBtn').onclick = playProgression;
+        document.getElementById('stopProgressionBtn').onclick = stopProgression;
+        
+        document.getElementById('bpmSlider').oninput = (e) => {
+            bpm = parseInt(e.target.value);
+            document.getElementById('bpmValue').textContent = `${bpm} BPM`;
+        };
+        
+        document.getElementById('newQuizBtn').onclick = newQuiz;
+        document.getElementById('playQuizChordBtn').onclick = () => {
+            initAudio();
+            playCurrentChord();
+        };
+        
+        document.getElementById('playFavoriteBtn').onclick = () => {
+            initAudio();
+            playCurrentChord();
+        };
+        
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.onclick = () => switchTab(btn.dataset.tab);
+        });
+        
+        // ==================== Initialize ====================
+        buildKeyboard('keyboard');
+        buildKeyboard('progressionKeyboard');
+        buildKeyboard('quizKeyboard');
+        buildKeyboard('favoritesKeyboard');
+        
+        buildChordButtons();
+        buildPresetButtons();
+        updateProgressionDisplay();
+        updateFavoritesGrid();
+        
+        showChord('C', 'maj7');
+    </script>
+</body>
+</html>
